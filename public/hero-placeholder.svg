@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <rect width="960" height="540" rx="16" fill="#f1f5f9"/>
+  <rect x="24" y="24" width="912" height="492" rx="12" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="8 8"/>
+  <text x="480" y="260" text-anchor="middle" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="600">[HERO VISUAL PLACEHOLDER]</text>
+  <text x="480" y="302" text-anchor="middle" fill="#475569" font-family="system-ui, -apple-system, sans-serif" font-size="18">Dimuat dengan fetchPriority="high" (Priority Hints)</text>
+</svg>

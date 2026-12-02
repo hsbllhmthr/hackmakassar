@@ -1,0 +1,44 @@
+function parseNumber(value: string | undefined, fallback: number): number {
+  if (!value) return fallback;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : fallback;
+}
+
+export const env = {
+  mode: import.meta.env.MODE,
+  isDev: import.meta.env.DEV,
+  isProd: import.meta.env.PROD,
+
+  site: {
+    name: import.meta.env.VITE_SITE_NAME || "Makassar Hackathon 2026",
+    shortName: import.meta.env.VITE_SITE_SHORT_NAME || "Makassar Hack",
+    url: import.meta.env.VITE_SITE_URL || "https://example.com",
+    description:
+      import.meta.env.VITE_SITE_DESCRIPTION ||
+      "Build innovative solutions for a smarter, more resilient Makassar. Powered by Lontara x DevFest.",
+  },
+
+  analytics: {
+    gtmId: import.meta.env.VITE_GTM_ID?.trim() || "",
+    ga4MeasurementId: import.meta.env.VITE_GA4_MEASUREMENT_ID?.trim() || "",
+    cfBeaconToken: import.meta.env.VITE_CF_BEACON_TOKEN?.trim() || "",
+  },
+
+  sentry: {
+    dsn: import.meta.env.VITE_SENTRY_DSN?.trim() || "",
+    environment:
+      import.meta.env.VITE_SENTRY_ENVIRONMENT?.trim() || import.meta.env.MODE,
+    tracesSampleRate: parseNumber(
+      import.meta.env.VITE_SENTRY_TRACES_SAMPLE_RATE,
+      0.2,
+    ),
+    replaysSessionSampleRate: parseNumber(
+      import.meta.env.VITE_SENTRY_REPLAYS_SESSION_SAMPLE_RATE,
+      0.05,
+    ),
+    replaysOnErrorSampleRate: parseNumber(
+      import.meta.env.VITE_SENTRY_REPLAYS_ON_ERROR_SAMPLE_RATE,
+      1.0,
+    ),
+  },
+} as const;

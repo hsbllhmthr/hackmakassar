@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0f172a"/>
+  <rect x="64" y="64" width="1072" height="502" rx="20" stroke="#334155" stroke-width="2"/>
+  <text x="120" y="290" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="56" font-weight="700">[OG IMAGE PLACEHOLDER]</text>
+  <text x="120" y="356" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="28">Ganti file public/og-image.svg (1200x630) dengan gambar Open Graph produk Anda.</text>
+</svg>

@@ -10,12 +10,14 @@ export const env = {
   isProd: import.meta.env.PROD,
 
   site: {
-    name: import.meta.env.VITE_SITE_NAME || "Makassar Hackathon 2026",
+    name:
+      import.meta.env.VITE_SITE_NAME ||
+      "Makassar Hackathon 2026 — Lontara+ x DevFest Makassar",
     shortName: import.meta.env.VITE_SITE_SHORT_NAME || "Makassar Hack",
-    url: import.meta.env.VITE_SITE_URL || "https://example.com",
+    url: import.meta.env.VITE_SITE_URL?.trim() || __SITE_URL__,
     description:
       import.meta.env.VITE_SITE_DESCRIPTION ||
-      "Build innovative solutions for a smarter, more resilient Makassar. Powered by Lontara x DevFest.",
+      "Ikuti Makassar Hackathon 2026 (Lontara+ x DevFest): bangun prototipe AI, Cloud & Open Data untuk Makassar. Pendaftaran 1–14 Des, Final 20 Des di MGC.",
   },
 
   analytics: {

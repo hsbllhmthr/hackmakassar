@@ -6,8 +6,9 @@ export const siteConfig = {
   url: env.site.url.replace(/\/$/, ""),
   description: env.site.description,
   locale: "id_ID",
-  ogImage: "/og-image.svg",
-  ogImageAlt: `Pratinjau ${env.site.name}`,
+  ogImage: "/og-image.png",
+  ogImageAlt:
+    "Makassar Hackathon 2026 — Powered by Lontara+ x DevFest, 1–20 Desember 2026 di Makassar Government Center",
 } as const;
 
 export type SiteConfig = typeof siteConfig;

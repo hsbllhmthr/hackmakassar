@@ -5,6 +5,7 @@ export function NotFoundPage() {
   useDocumentHead({
     title: "Halaman Tidak Ditemukan",
     path: "/404",
+    noIndex: true,
   });
 
   return (

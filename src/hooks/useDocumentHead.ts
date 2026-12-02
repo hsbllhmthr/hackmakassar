@@ -6,6 +6,7 @@ interface DocumentHeadOptions {
   description?: string;
   path?: string;
   ogImage?: string;
+  noIndex?: boolean;
 }
 
 function upsertMeta(
@@ -28,6 +29,7 @@ export function useDocumentHead({
   description,
   path = "/",
   ogImage,
+  noIndex = false,
 }: DocumentHeadOptions): void {
   useEffect(() => {
     const resolvedTitle = title ? `${title} | ${siteConfig.name}` : siteConfig.name;
@@ -42,6 +44,14 @@ export function useDocumentHead({
 
     document.title = resolvedTitle;
 
+    upsertMeta(
+      'meta[name="robots"]',
+      "name",
+      "robots",
+      noIndex
+        ? "noindex, nofollow"
+        : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+    );
     upsertMeta('meta[name="description"]', "name", "description", resolvedDescription);
     upsertMeta('meta[property="og:title"]', "property", "og:title", resolvedTitle);
     upsertMeta(
@@ -68,5 +78,5 @@ export function useDocumentHead({
       document.head.appendChild(canonical);
     }
     canonical.href = resolvedUrl;
-  }, [title, description, path, ogImage]);
+  }, [title, description, path, ogImage, noIndex]);
 }

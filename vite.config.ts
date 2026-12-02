@@ -7,8 +7,20 @@ import { sentryVitePlugin } from "@sentry/vite-plugin";
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
+  const rawSiteUrl =
+    env.VITE_SITE_URL?.trim() ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "https://hackmakassar.vercel.app");
+  const siteUrl = rawSiteUrl.replace(/\/$/, "");
 
   const plugins: PluginOption[] = [
+    {
+      name: "inject-site-url",
+      transformIndexHtml(html) {
+        return html.replace(/%SITE_URL%/g, siteUrl);
+      },
+    },
     react(),
     tailwindcss(),
     VitePWA({
@@ -19,7 +31,7 @@ export default defineConfig(({ mode }) => {
         "icons/icon-192.svg",
         "icons/icon-512.svg",
         "icons/apple-touch-icon.svg",
-        "og-image.svg",
+        "og-image.png",
       ],
       manifest: {
         name: env.VITE_SITE_NAME || "Makassar Hackathon 2026",
@@ -106,6 +118,9 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins,
+    define: {
+      __SITE_URL__: JSON.stringify(siteUrl),
+    },
     resolve: {
       alias: {
         "@": path.resolve(__dirname, "./src"),

@@ -50,6 +50,20 @@ server {
         add_header Cache-Control "public, max-age=31536000, immutable";
         try_files $uri =404;
     }
+    # Static media (hero, section images) + PWA icons: cache 30 days.
+    # Paths have no content-hash, so no "immutable", but the event assets rarely
+    # change - a long max-age means the 1.2MB hero downloads once per visitor.
+    location /images/ {
+        add_header Cache-Control "public, max-age=2592000";
+        expires 30d;
+        try_files $uri =404;
+    }
+
+    location /icons/ {
+        add_header Cache-Control "public, max-age=2592000";
+        expires 30d;
+        try_files $uri =404;
+    }
 
     # PWA service worker + manifest: always revalidate
     location ~* ^/(sw\.js|workbox-.*\.js|manifest\.webmanifest)$ {

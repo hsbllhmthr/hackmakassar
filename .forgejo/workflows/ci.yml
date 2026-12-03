@@ -121,14 +121,18 @@ jobs:
           TEXT=$(printf 'Deploy Makassar Hackathon 2026 (prod/dev)\\n\\nDev: %s\\nImage: %s\\nCommit: %s\\nBranch: %s\\n\\n%s\\n%s\\n\\n%s' \
             "$COMMIT_AUTHOR" "$FULL_IMAGE" "$COMMIT_URL" "${{ github.ref_name }}" "$COMMIT_MSG_HTML" "$HEADER" "$CURRENT_TIME")
 
-          PAYLOAD=$(jq -n \
-            --arg chat_id "$TELEGRAM_CHAT_ID" \
-            --arg text "$TEXT" \
-            '{chat_id: $chat_id, text: $text, parse_mode: "HTML"}')
+          PAYLOAD=$(printf '{"chat_id":%s,"text":%s,"parse_mode":"HTML"}' \
+            "$TELEGRAM_CHAT_ID" \
+            "$(printf '%s' "$TEXT" | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read()))' 2>/dev/null || printf '%s' "$TEXT" | sed 's/"/\\"/g')")
 
-          echo "$PAYLOAD" | curl -sf -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+          RESP=$(echo "$PAYLOAD" | curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             -H "Content-Type: application/json" \
-            --data-binary @- || echo "Telegram notification failed (release itself succeeded)"
+            --data-binary @-)
+          HTTP_CODE=$(echo "$RESP" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("ok","false"))' 2>/dev/null || echo "parse-error")
+          echo "Telegram notify (success) sent: $RESP"
+          if [ "$HTTP_CODE" != "True" ]; then
+            echo "⚠️ Telegram notification did NOT succeed (release itself succeeded). Response: $RESP"
+          fi
 
       - name: Notify Telegram - Failure
         if: failure()
@@ -146,14 +150,14 @@ jobs:
           TEXT=$(printf 'GAGAL - Deploy Makassar Hackathon 2026\\n\\nRepo: %s #%s\\nBranch: %s\\nLihat build: %s' \
             "${{ github.repository }}" "${{ github.run_number }}" "${{ github.ref_name }}" "$BUILD_URL")
 
-          PAYLOAD=$(jq -n \
-            --arg chat_id "$TELEGRAM_CHAT_ID" \
-            --arg text "$TEXT" \
-            '{chat_id: $chat_id, text: $text, parse_mode: "HTML"}')
+          PAYLOAD=$(printf '{"chat_id":%s,"text":%s,"parse_mode":"HTML"}' \
+            "$TELEGRAM_CHAT_ID" \
+            "$(printf '%s' "$TEXT" | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read()))' 2>/dev/null || printf '%s' "$TEXT" | sed 's/"/\\"/g')")
 
-          echo "$PAYLOAD" | curl -sf -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+          RESP=$(echo "$PAYLOAD" | curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             -H "Content-Type: application/json" \
-            --data-binary @- || echo "Telegram failure notification failed"
+            --data-binary @-)
+          echo "Telegram notify (failure) sent: $RESP"
 
       - name: Cleanup Docker
         if: always()

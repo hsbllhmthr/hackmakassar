@@ -82,9 +82,10 @@ jobs:
         run: |
           export GIT_TERMINAL_PROMPT=0
           rm -rf argocd-repo
-          git clone --depth 1 --filter=blob:none --sparse "https://x-access-token:${ARGOCD_REPO_TOKEN}@github.com/${ARGOCD_REPO}.git" argocd-repo
+          # Clone penuh (bukan partial/sparse) untuk menghindari error commit_refs_rules
+          # yang terjadi pada partial-clone di runner ini.
+          git clone --depth 1 "https://x-access-token:${ARGOCD_REPO_TOKEN}@github.com/${ARGOCD_REPO}.git" argocd-repo
           cd argocd-repo
-          git sparse-checkout set "kubernetes-deployment/charts-templates/app-${IMAGE_NAME}"
 
           sed -i "s|tag: \".*\"|tag: \"${IMAGE_TAG}\"|g" "${HELM_VALUES_PATH}"
           grep "tag:" "${HELM_VALUES_PATH}"

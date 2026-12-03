@@ -11,7 +11,7 @@ export default defineConfig(({ mode }) => {
     env.VITE_SITE_URL?.trim() ||
     (process.env.VERCEL_PROJECT_PRODUCTION_URL
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : "https://hackathonmks.vercel.app");
+      : "https://hackathon.makassarkota.go.id");
   const siteUrl = rawSiteUrl.replace(/\/$/, "");
 
   const plugins: PluginOption[] = [

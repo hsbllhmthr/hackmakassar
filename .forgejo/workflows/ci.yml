@@ -64,9 +64,14 @@ jobs:
 
       - name: Build and Push Docker Image
         run: |
+          # buildcache image mungkin belum ada di run pertama -> guard agar tidak fatal.
+          CACHE_FROM=()
+          if docker manifest inspect ${HARBOR_REGISTRY}/${HARBOR_PROJECT}/${IMAGE_NAME}:buildcache-${ENV_TYPE} >/dev/null 2>&1; then
+            CACHE_FROM=(--cache-from type=registry,ref=${HARBOR_REGISTRY}/${HARBOR_PROJECT}/${IMAGE_NAME}:buildcache-${ENV_TYPE})
+          fi
           docker buildx build \
             --push \
-            --cache-from type=registry,ref=${HARBOR_REGISTRY}/${HARBOR_PROJECT}/${IMAGE_NAME}:buildcache-${ENV_TYPE} \
+            "${CACHE_FROM[@]}" \
             --cache-to type=registry,ref=${HARBOR_REGISTRY}/${HARBOR_PROJECT}/${IMAGE_NAME}:buildcache-${ENV_TYPE},mode=max \
             -t ${FULL_IMAGE} \
             .

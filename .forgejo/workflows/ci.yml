@@ -113,21 +113,18 @@ jobs:
           COMMIT_MSG_HTML=$(printf '%s' "$COMMIT_MSG" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g')
 
           if [ "$ENV_TYPE" = "prod" ]; then
-            HEADER="Deploy Produksi Berhasil"
+            HEADER="🎆 <b>Production Release Successful!</b>"
+            STATUS_DESC="Deployed to Production Environment"
           else
-            HEADER="Deploy Development Berhasil"
+            HEADER="🚀 <b>Development Release Successful!</b>"
+            STATUS_DESC="Deployed to Development Environment"
           fi
 
-          MSG_LINE=""
-          if [ -n "$COMMIT_MSG_HTML" ]; then
-            MSG_LINE="\\n\\nCommit message:\\n${COMMIT_MSG_HTML}"
-          fi
-          TEXT=$(printf '%s\\n\\nDev: %s\\nImage: %s\\nCommit: %s\\nBranch: %s%s\\n%s' \
-            "$HEADER" "$COMMIT_AUTHOR" "$FULL_IMAGE" "$COMMIT_URL" "${{ github.ref_name }}" "$MSG_LINE" "$CURRENT_TIME")
+          TEXT=$(printf '%s\n\n👤 <b>Developer:</b> %s\n📦 <b>Service:</b> %s\n🏷️ <b>Version:</b> <code>%s</code>\n🌿 <b>Branch:</b> %s\n\n📋 <b>Commit Details:</b>\n💬 %s\n🔗 <a href="%s">View Commit</a>\n\n✅ <b>Status:</b> %s\n⏰ <b>Time:</b> %s\n\n━━━━━━━━━━━━━━━━' \
+            "$HEADER" "$COMMIT_AUTHOR" "$SERVICE_TITLE" "$FULL_IMAGE" "${{ github.ref_name }}" \
+            "$COMMIT_MSG_HTML" "$COMMIT_URL" "$STATUS_DESC" "$CURRENT_TIME")
 
-          PAYLOAD=$(printf '{"chat_id":%s,"text":%s,"parse_mode":"HTML"}' \
-            "$TELEGRAM_CHAT_ID" \
-            "$(printf '%s' "$TEXT" | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read()))' 2>/dev/null || printf '%s' "$TEXT" | sed 's/"/\\"/g')")
+          PAYLOAD=$(CHAT_ID="$TELEGRAM_CHAT_ID" THREAD_ID="$TELEGRAM_THREAD_ID" TEXT="$TEXT" python3 -c 'import json,os;p={"chat_id":int(os.environ["CHAT_ID"]),"text":os.environ["TEXT"],"parse_mode":"HTML"};t=os.environ.get("THREAD_ID","").strip();(p.update(message_thread_id=int(t)) if t and t.lower() not in ("null","none","undefined") else None);print(json.dumps(p))')
 
           RESP=$(echo "$PAYLOAD" | curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             -H "Content-Type: application/json" \
@@ -151,12 +148,9 @@ jobs:
           fi
 
           BUILD_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          TEXT=$(printf 'GAGAL - Deploy Makassar Hackathon 2026\\n\\nRepo: %s #%s\\nBranch: %s\\nLihat build: %s' \
-            "${{ github.repository }}" "${{ github.run_number }}" "${{ github.ref_name }}" "$BUILD_URL")
-
-          PAYLOAD=$(printf '{"chat_id":%s,"text":%s,"parse_mode":"HTML"}' \
-            "$TELEGRAM_CHAT_ID" \
-            "$(printf '%s' "$TEXT" | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read()))' 2>/dev/null || printf '%s' "$TEXT" | sed 's/"/\\"/g')")
+          TEXT=$(printf '❌ <b>Release Failed (%s)</b>\n\nRepo: %s #%s\nBranch: %s\n<a href="%s">View Build</a>' \
+            "${{ github.ref_name }}" "${{ github.repository }}" "${{ github.run_number }}" "${{ github.ref_name }}" "$BUILD_URL")
+          PAYLOAD=$(CHAT_ID="$TELEGRAM_CHAT_ID" THREAD_ID="$TELEGRAM_THREAD_ID" TEXT="$TEXT" python3 -c 'import json,os;p={"chat_id":int(os.environ["CHAT_ID"]),"text":os.environ["TEXT"],"parse_mode":"HTML"};t=os.environ.get("THREAD_ID","").strip();(p.update(message_thread_id=int(t)) if t and t.lower() not in ("null","none","undefined") else None);print(json.dumps(p))')
 
           RESP=$(echo "$PAYLOAD" | curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             -H "Content-Type: application/json" \

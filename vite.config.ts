@@ -24,7 +24,7 @@ export default defineConfig(({ mode }) => {
     react(),
     tailwindcss(),
     VitePWA({
-      registerType: "prompt",
+      registerType: "autoUpdate",
       includeAssets: [
         "favicon.svg",
         "robots.txt",
@@ -61,6 +61,7 @@ export default defineConfig(({ mode }) => {
         ],
       },
       workbox: {
+        cleanupOutdatedCaches: true,
         globPatterns: ["**/*.{js,css,html,ico,png,svg,webp,avif,woff2}"],
         globIgnores: ["images/**"],
         navigateFallback: "/index.html",

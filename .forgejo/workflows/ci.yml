@@ -118,8 +118,8 @@ jobs:
             HEADER="Deploy Development Berhasil"
           fi
 
-          TEXT=$(printf 'Deploy Makassar Hackathon 2026 (prod/dev)\\n\\nDev: %s\\nImage: %s\\nCommit: %s\\nBranch: %s\\n\\n%s\\n%s\\n\\n%s' \
-            "$COMMIT_AUTHOR" "$FULL_IMAGE" "$COMMIT_URL" "${{ github.ref_name }}" "$COMMIT_MSG_HTML" "$HEADER" "$CURRENT_TIME")
+          TEXT=$(printf '%s\\n\\nDev: %s\\nImage: %s\\nCommit: %s\\nBranch: %s\\n\\n%s\\n\\n%s' \
+            "$HEADER" "$COMMIT_AUTHOR" "$FULL_IMAGE" "$COMMIT_URL" "${{ github.ref_name }}" "$COMMIT_MSG_HTML" "$CURRENT_TIME")
 
           PAYLOAD=$(printf '{"chat_id":%s,"text":%s,"parse_mode":"HTML"}' \
             "$TELEGRAM_CHAT_ID" \

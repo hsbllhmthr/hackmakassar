@@ -27,22 +27,22 @@ const SOCIAL_ACCOUNTS = [
   {
     id: "ig-diskominfo",
     label: "Instagram Diskominfo",
-    href: null as string | null,
+    href: "https://www.instagram.com/diskominfomks/?hl=id",
   },
   {
     id: "ig-gdg",
     label: "Instagram GDG Makassar",
-    href: null as string | null,
+    href: "https://www.instagram.com/gdgmakassar/",
   },
   {
     id: "ig-mch",
     label: "Instagram MCH",
-    href: null as string | null,
+    href: "https://www.instagram.com/makassar.creativehub/",
   },
   {
     id: "ig-garuda-spark",
     label: "Instagram Garuda Spark",
-    href: null as string | null,
+    href: "https://www.instagram.com/garudaspark/",
   },
 ] as const;
 
@@ -142,9 +142,9 @@ export function SiteFooter() {
               {SOCIAL_ACCOUNTS.map((account) => (
                 <li key={account.id}>
                   <a
-                    href={account.href ?? "#penyelenggara"}
-                    target={account.href ? "_blank" : undefined}
-                    rel={account.href ? "noopener noreferrer" : undefined}
+                    href={account.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="transition-colors hover:text-white"
                   >
                     {account.label}

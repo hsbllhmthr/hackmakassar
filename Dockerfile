@@ -25,9 +25,9 @@ FROM nginx:1.27-alpine
 RUN mkdir -p /var/cache/nginx/client_temp /var/cache/nginx/proxy_temp \
              /var/cache/nginx/fastcgi_temp /var/cache/nginx/uwsgi_temp \
              /var/cache/nginx/scgi_temp \
-             /var/lib/nginx \
-     && chown -R nginx:nginx /var/cache/nginx /var/lib/nginx \
-     && sed -i 's/user.*$/# user directive removed; runs as nginx via k8s runAsUser/' /etc/nginx/nginx.conf
+             /var/lib/nginx /run \
+     && chown -R nginx:nginx /var/cache/nginx /var/lib/nginx /run \
+     && sed -i '/^user nginx;/d' /etc/nginx/nginx.conf
 
 COPY <<'NGINX_CONF' /etc/nginx/conf.d/default.conf
 server {

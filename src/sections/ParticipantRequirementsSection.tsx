@@ -4,12 +4,18 @@ import { cn } from "@/lib/cn";
 
 type CategoryId = "ketentuan" | "deliverables" | "judging";
 
+interface CategoryItemDetail {
+  label: string;
+  text: string;
+}
+
 interface CategoryItem {
   id: string;
   number: string;
   meta: string;
   title: string;
   description: string;
+  details?: readonly CategoryItemDetail[];
   tags?: readonly string[];
 }
 
@@ -35,8 +41,8 @@ const PARTICIPANT_CATEGORIES: readonly ParticipantCategory[] = [
         meta: "Wajib",
         title: "Domisili",
         description:
-          "Berdomisili di Kota Makassar atau Sulawesi Selatan, dibuktikan dengan KTP, Kartu Tanda Mahasiswa, atau surat keterangan domisili atau kerja.",
-        tags: ["Makassar & Sulsel"],
+          "Setiap tim wajib memiliki minimal 1 anggota dengan KTP Kota Makassar. Anggota tim lainnya bebas berasal dari domisili mana pun.",
+        tags: ["Min. 1 KTP Makassar", "Anggota Lain Bebas"],
       },
       {
         id: "profil",
@@ -62,6 +68,20 @@ const PARTICIPANT_CATEGORIES: readonly ParticipantCategory[] = [
         title: "Komposisi",
         description:
           "Disarankan memiliki tiga peran: Hacker, Hipster, dan Hustler.",
+        details: [
+          {
+            label: "Hacker",
+            text: "engineer mobile, web, cloud, atau AI.",
+          },
+          {
+            label: "Hipster",
+            text: "desainer UI/UX dan produk.",
+          },
+          {
+            label: "Hustler",
+            text: "analis bisnis atau domain, sekaligus presenter.",
+          },
+        ],
         tags: ["Hacker", "Hipster", "Hustler"],
       },
       {
@@ -293,6 +313,25 @@ export function ParticipantRequirementsSection() {
                     <p className="mt-2 max-w-[600px] text-[14px] font-normal leading-[24px] text-ink-muted sm:text-[15px] sm:leading-[25px]">
                       {item.description}
                     </p>
+
+                    {item.details && item.details.length > 0 && (
+                      <ul className="mt-3 max-w-[600px] space-y-1.5 rounded-xl border border-border/80 bg-white/75 px-4 py-3 text-[13.5px] leading-[1.6] text-ink-muted sm:text-[14px]">
+                        {item.details.map((detail) => (
+                          <li key={detail.label} className="flex items-start gap-2">
+                            <span
+                              aria-hidden="true"
+                              className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-brand-blue"
+                            />
+                            <span>
+                              <strong className="font-semibold text-ink-charcoal">
+                                {detail.label}:
+                              </strong>{" "}
+                              {detail.text}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
 
                     {item.tags && item.tags.length > 0 && (
                       <div className="mt-4 flex flex-wrap items-center gap-2">

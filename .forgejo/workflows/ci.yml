@@ -49,6 +49,9 @@ jobs:
           echo "HELM_VALUES_PATH=${HELM_VALUES_PATH}" >> $GITHUB_ENV
           echo "FULL_IMAGE=${FULL_IMAGE}" >> $GITHUB_ENV
           echo "COMMIT_AUTHOR=${COMMIT_AUTHOR}" >> $GITHUB_ENV
+          echo "COMMIT_MSG<<__EOF__" >> $GITHUB_ENV
+          echo "$COMMIT_MSG" >> $GITHUB_ENV
+          echo "__EOF__" >> $GITHUB_ENV
 
       - name: Set up Docker Buildx
         run: |

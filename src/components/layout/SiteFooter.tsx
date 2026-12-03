@@ -37,7 +37,7 @@ const FOOTER_CONFIG = {
       },
     ],
     address:
-      "Jl. A. P. Pettarani No.62, Tamamaung, Kec. Panakkukang, Kota Makassar, Sulawesi Selatan 90232",
+      "Pemerintah Kota Makassar, Dinas Komunikasi Dan Informatika, Gedung MGC Lt. 7 Jl Sultan Hasanuddin Kota Makassar 90171",
   },
 } as const;
 

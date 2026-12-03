@@ -19,6 +19,16 @@ RUN npm run build
 
 # ---- Stage 2: serve ----
 FROM nginx:1.27-alpine
+
+# Pre-create cache/temp dirs owned by nginx user (uid 101) so the container can run
+# fully non-root without hitting "mkdir() /var/cache/nginx/... Permission denied".
+RUN mkdir -p /var/cache/nginx/client_temp /var/cache/nginx/proxy_temp \
+             /var/cache/nginx/fastcgi_temp /var/cache/nginx/uwsgi_temp \
+             /var/cache/nginx/scgi_temp \
+             /var/lib/nginx \
+     && chown -R nginx:nginx /var/cache/nginx /var/lib/nginx \
+     && sed -i 's/user.*$/# user directive removed; runs as nginx via k8s runAsUser/' /etc/nginx/nginx.conf
+
 COPY <<'NGINX_CONF' /etc/nginx/conf.d/default.conf
 server {
     listen 80;
@@ -61,4 +71,4 @@ NGINX_CONF
 COPY --from=build /app/dist /usr/share/nginx/html
 
 EXPOSE 80
-USER 1000
+USER 101

@@ -2,8 +2,8 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
-// Batas akhir pendaftaran: 14 Desember 2026 23:59:59 WITA (UTC+8)
-const REGISTRATION_DEADLINE_MS = new Date("2026-12-14T23:59:59+08:00").getTime();
+// Batas akhir pendaftaran: 15 Desember 2026 23:59:59 WITA (UTC+8)
+const REGISTRATION_DEADLINE_MS = new Date("2026-12-15T23:59:59+08:00").getTime();
 
 interface CountdownParts {
   days: string;
@@ -35,7 +35,7 @@ const EVENT_INFOS = [
     icon: "/images/icon-calendar.svg",
     label: "Pendaftaran",
     line1: "01 s.d Tanggal",
-    line2: "14 Desember 2026",
+    line2: "15 Desember 2026",
   },
   {
     id: "komposisi",

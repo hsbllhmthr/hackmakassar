@@ -36,24 +36,24 @@ const TIMELINE_GROUPS: readonly TimelinePhaseGroup[] = [
     stages: [
       {
         id: "open-registration",
-        date: "1–14 Desember 2026",
+        date: "1–15 Desember 2026",
         step: "Tahap 01",
         title: "Open Registration",
         label: "Online",
         description:
           "Pendaftaran dibuka. Peserta mengumpulkan proposal ide dan rancangan arsitektur sistem.",
         startMs: Date.parse("2026-12-01T00:00:00+08:00"),
-        endMs: Date.parse("2026-12-14T23:59:59+08:00"),
+        endMs: Date.parse("2026-12-15T23:59:59+08:00"),
       },
       {
         id: "curation",
-        date: "15–16 Desember 2026",
+        date: "16 Desember 2026",
         step: "Tahap 02",
         title: "Curation",
         label: "Online",
         description:
           "Kurator gabungan menyeleksi berkas dan menilai kelayakan teknis serta dampak.",
-        startMs: Date.parse("2026-12-15T00:00:00+08:00"),
+        startMs: Date.parse("2026-12-16T00:00:00+08:00"),
         endMs: Date.parse("2026-12-16T23:59:59+08:00"),
       },
       {

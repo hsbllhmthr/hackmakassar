@@ -1,0 +1,166 @@
+name: Build & Deploy (Makassar Hackathon)
+
+on:
+  push:
+    branches:
+      - main
+
+env:
+  HARBOR_REGISTRY: 'registry.makassarkota.xyz'
+  HARBOR_PROJECT: 'lontara-makassar'
+  IMAGE_NAME: 'hackmakassar'
+  SERVICE_TITLE: 'Makassar Hackathon 2026'
+  # IaC tetap menggunakan repository di GitHub sesuai instruksi
+  ARGOCD_REPO: 'makassar-superapp/infras-as-code'
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Environment Metadata
+        id: meta
+        run: |
+          GIT_SHA_SHORT=$(echo "${{ github.sha }}" | cut -c1-7)
+          COMMIT_MSG=$(git log -1 --pretty=%B)
+          COMMIT_AUTHOR=$(git log -1 --pretty=%an)
+          BRANCH="${{ github.ref_name }}"
+
+          if [ "$BRANCH" = "main" ]; then
+            ENV_TYPE="prod"
+            IMAGE_TAG="${GIT_SHA_SHORT}-prod"
+            HELM_VALUES_PATH="kubernetes-deployment/charts-templates/app-${IMAGE_NAME}/variants/prod/values.yaml"
+          else
+            ENV_TYPE="dev"
+            IMAGE_TAG="${GIT_SHA_SHORT}-dev"
+            HELM_VALUES_PATH="kubernetes-deployment/charts-templates/app-${IMAGE_NAME}/variants/dev/values.yaml"
+          fi
+
+          FULL_IMAGE="${HARBOR_REGISTRY}/${HARBOR_PROJECT}/${IMAGE_NAME}:${IMAGE_TAG}"
+
+          echo "GIT_SHA_SHORT=${GIT_SHA_SHORT}" >> $GITHUB_ENV
+          echo "ENV_TYPE=${ENV_TYPE}" >> $GITHUB_ENV
+          echo "IMAGE_TAG=${IMAGE_TAG}" >> $GITHUB_ENV
+          echo "HELM_VALUES_PATH=${HELM_VALUES_PATH}" >> $GITHUB_ENV
+          echo "FULL_IMAGE=${FULL_IMAGE}" >> $GITHUB_ENV
+          echo "COMMIT_AUTHOR=${COMMIT_AUTHOR}" >> $GITHUB_ENV
+          echo "COMMIT_MSG<<__EOF__" >> $GITHUB_ENV
+          echo "$COMMIT_MSG" >> $GITHUB_ENV
+          echo "__EOF__" >> $GITHUB_ENV
+
+      - name: Set up Docker Buildx
+        run: |
+          docker buildx inspect forgejo-builder >/dev/null 2>&1 || docker buildx create --name forgejo-builder --use
+          docker buildx use forgejo-builder
+
+      - name: Login to Harbor Registry
+        env:
+          HARBOR_USERNAME: ${{ secrets.HARBOR_REGISTRY_USER || secrets.HARBOR_USERNAME }}
+          HARBOR_PASSWORD: ${{ secrets.HARBOR_REGISTRY_PASSWORD || secrets.HARBOR_PASSWORD }}
+        run: |
+          echo "$HARBOR_PASSWORD" | docker login "$HARBOR_REGISTRY" -u "$HARBOR_USERNAME" --password-stdin
+
+      - name: Build and Push Docker Image
+        run: |
+          # buildcache image mungkin belum ada di run pertama -> guard agar tidak fatal.
+          CACHE_FROM=()
+          if docker manifest inspect ${HARBOR_REGISTRY}/${HARBOR_PROJECT}/${IMAGE_NAME}:buildcache-${ENV_TYPE} >/dev/null 2>&1; then
+            CACHE_FROM=(--cache-from type=registry,ref=${HARBOR_REGISTRY}/${HARBOR_PROJECT}/${IMAGE_NAME}:buildcache-${ENV_TYPE})
+          fi
+          docker buildx build \
+            --push \
+            "${CACHE_FROM[@]}" \
+            --cache-to type=registry,ref=${HARBOR_REGISTRY}/${HARBOR_PROJECT}/${IMAGE_NAME}:buildcache-${ENV_TYPE},mode=max \
+            -t ${FULL_IMAGE} \
+            .
+
+      - name: Deploy to IaC (GitHub - makassar-superapp/infras-as-code)
+        env:
+          ARGOCD_REPO_TOKEN: ${{ secrets.ARGOCD_REPO_TOKEN }}
+        run: |
+          export GIT_TERMINAL_PROMPT=0
+          rm -rf argocd-repo
+          # Clone penuh (bukan partial/sparse) untuk menghindari error commit_refs_rules
+          # yang terjadi pada partial-clone di runner ini.
+          git clone --depth 1 "https://x-access-token:${ARGOCD_REPO_TOKEN}@github.com/${ARGOCD_REPO}.git" argocd-repo
+          cd argocd-repo
+
+          sed -i "s|tag: \".*\"|tag: \"${IMAGE_TAG}\"|g" "${HELM_VALUES_PATH}"
+          grep "tag:" "${HELM_VALUES_PATH}"
+
+          git config --local user.email "ci@makassarkota.xyz"
+          git config --local user.name "Forgejo CI"
+          git add "${HELM_VALUES_PATH}"
+          git commit -m "Update ${IMAGE_NAME} image to ${IMAGE_TAG}" || exit 0
+          git push "https://x-access-token:${ARGOCD_REPO_TOKEN}@github.com/${ARGOCD_REPO}.git" HEAD:main
+
+      - name: Notify Telegram - Success
+        if: success()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_THREAD_ID: ${{ secrets.TELEGRAM_THREAD_ID }}
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
+            echo "Telegram credentials not configured, skipping notification."
+            exit 0
+          fi
+
+          COMMIT_URL="${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}"
+          CURRENT_TIME=$(date '+%Y-%m-%d %H:%M:%S %Z')
+          COMMIT_MSG_HTML=$(printf '%s' "$COMMIT_MSG" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g')
+
+          if [ "$ENV_TYPE" = "prod" ]; then
+            HEADER="🎆 <b>Production Release Successful!</b>"
+            STATUS_DESC="Deployed to Production Environment"
+          else
+            HEADER="🚀 <b>Development Release Successful!</b>"
+            STATUS_DESC="Deployed to Development Environment"
+          fi
+
+          TEXT=$(printf '%s\n\n👤 <b>Developer:</b> %s\n📦 <b>Service:</b> %s\n🏷️ <b>Version:</b> <code>%s</code>\n🌿 <b>Branch:</b> %s\n\n📋 <b>Commit Details:</b>\n💬 %s\n🔗 <a href="%s">View Commit</a>\n\n✅ <b>Status:</b> %s\n⏰ <b>Time:</b> %s\n\n━━━━━━━━━━━━━━━━' \
+            "$HEADER" "$COMMIT_AUTHOR" "$SERVICE_TITLE" "$FULL_IMAGE" "${{ github.ref_name }}" \
+            "$COMMIT_MSG_HTML" "$COMMIT_URL" "$STATUS_DESC" "$CURRENT_TIME")
+
+          PAYLOAD=$(CHAT_ID="$TELEGRAM_CHAT_ID" THREAD_ID="$TELEGRAM_THREAD_ID" TEXT="$TEXT" python3 -c 'import json,os;p={"chat_id":int(os.environ["CHAT_ID"]),"text":os.environ["TEXT"],"parse_mode":"HTML"};t=os.environ.get("THREAD_ID","").strip();(p.update(message_thread_id=int(t)) if t and t.lower() not in ("null","none","undefined") else None);print(json.dumps(p))')
+
+          RESP=$(echo "$PAYLOAD" | curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            -H "Content-Type: application/json" \
+            --data-binary @-)
+          HTTP_CODE=$(echo "$RESP" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("ok","false"))' 2>/dev/null || echo "parse-error")
+          echo "Telegram notify (success) sent: $RESP"
+          if [ "$HTTP_CODE" != "True" ]; then
+            echo "⚠️ Telegram notification did NOT succeed (release itself succeeded). Response: $RESP"
+          fi
+
+      - name: Notify Telegram - Failure
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_THREAD_ID: ${{ secrets.TELEGRAM_THREAD_ID }}
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
+            echo "Telegram credentials not configured, skipping notification."
+            exit 0
+          fi
+
+          BUILD_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          TEXT=$(printf '❌ <b>Release Failed (%s)</b>\n\nRepo: %s #%s\nBranch: %s\n<a href="%s">View Build</a>' \
+            "${{ github.ref_name }}" "${{ github.repository }}" "${{ github.run_number }}" "${{ github.ref_name }}" "$BUILD_URL")
+          PAYLOAD=$(CHAT_ID="$TELEGRAM_CHAT_ID" THREAD_ID="$TELEGRAM_THREAD_ID" TEXT="$TEXT" python3 -c 'import json,os;p={"chat_id":int(os.environ["CHAT_ID"]),"text":os.environ["TEXT"],"parse_mode":"HTML"};t=os.environ.get("THREAD_ID","").strip();(p.update(message_thread_id=int(t)) if t and t.lower() not in ("null","none","undefined") else None);print(json.dumps(p))')
+
+          RESP=$(echo "$PAYLOAD" | curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            -H "Content-Type: application/json" \
+            --data-binary @-)
+          echo "Telegram notify (failure) sent: $RESP"
+
+      - name: Cleanup Docker
+        if: always()
+        run: |
+          docker logout "$HARBOR_REGISTRY" || true

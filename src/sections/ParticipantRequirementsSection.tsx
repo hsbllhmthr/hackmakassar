@@ -222,7 +222,7 @@ export function ParticipantRequirementsSection() {
       ref={sectionRef}
       className="border-t border-border/70 bg-surface-card py-16 lg:py-[96px]"
     >
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 xl:px-0">
+      <div className="mx-auto max-w-[1200px] px-6 sm:px-10 lg:px-12">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Kolom kiri (sticky di desktop, mengikuti gaya daftar agenda editorial) */}
           <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">

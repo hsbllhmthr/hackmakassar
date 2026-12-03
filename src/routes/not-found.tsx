@@ -10,7 +10,7 @@ export function NotFoundPage() {
 
   return (
     <section className="bg-brand-blue text-white">
-      <div className="mx-auto flex min-h-[70vh] max-w-[1120px] flex-col items-start justify-center gap-4 px-5 pb-20 pt-36 sm:px-8 xl:px-0">
+      <div className="mx-auto flex min-h-[70vh] max-w-[1200px] flex-col items-start justify-center gap-4 px-6 pb-20 pt-36 sm:px-10 lg:px-12">
         <p className="font-mono text-sm font-medium text-brand-neon">404</p>
         <h1 className="text-3xl font-bold sm:text-4xl">
           Halaman tidak ditemukan

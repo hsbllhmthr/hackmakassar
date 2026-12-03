@@ -49,7 +49,7 @@ export function PartnerContributionsSection() {
       ref={sectionRef}
       className="bg-surface pb-10 pt-6 lg:pb-[56px] lg:pt-[20px]"
     >
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 xl:px-0">
+      <div className="mx-auto max-w-[1200px] px-6 sm:px-10 lg:px-12">
         <ul
           aria-label="Daftar peran dan kontribusi partner Makassar Hackathon 2026"
           className="divide-y divide-border border-y border-border"

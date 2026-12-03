@@ -31,7 +31,7 @@ export function WhatYouGetSection() {
       ref={sectionRef}
       className="bg-surface pb-12 pt-10 lg:pb-[64px] lg:pt-[48px]"
     >
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 xl:px-0">
+      <div className="mx-auto max-w-[1200px] px-6 sm:px-10 lg:px-12">
         <div
           data-reveal
           className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-12"

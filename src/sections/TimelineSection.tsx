@@ -30,20 +30,20 @@ interface TimelinePhaseGroup {
 const TIMELINE_GROUPS: readonly TimelinePhaseGroup[] = [
   {
     id: "seleksi-daring",
-    dateRange: "01 - 17 Des",
+    dateRange: "04 - 17 Des",
     title: "Seleksi Daring",
     location: "Online · Seluruh Sulawesi Selatan",
     stages: [
       {
         id: "open-registration",
-        date: "1–15 Desember 2026",
+        date: "4–15 Desember 2026",
         step: "Tahap 01",
         title: "Open Registration",
         label: "Online",
         description:
           "Pendaftaran dibuka. Peserta mengumpulkan proposal ide dan rancangan arsitektur sistem.",
-        startMs: Date.parse("2026-12-01T00:00:00+08:00"),
-        endMs: Date.parse("2026-12-15T23:59:59+08:00"),
+        startMs: Date.parse("2026-12-04T00:00:00+08:00"),
+        endMs: Date.parse("2026-12-15T17:00:00+08:00"),
       },
       {
         id: "curation",
@@ -147,7 +147,7 @@ export function TimelineSection() {
       ref={sectionRef}
       className="border-t border-border/70 bg-surface-card py-16 lg:py-[96px]"
     >
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 xl:px-0">
+      <div className="mx-auto max-w-[1200px] px-6 sm:px-10 lg:px-12">
         <SectionEyebrow data-reveal>Timeline</SectionEyebrow>
 
         <div className="mt-10 space-y-14 lg:mt-12 lg:space-y-16">

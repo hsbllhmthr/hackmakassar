@@ -52,7 +52,7 @@ export function CoCreationSection() {
       ref={sectionRef}
       className="bg-surface pb-12 pt-10 lg:pb-[64px] lg:pt-[36px]"
     >
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 xl:px-0">
+      <div className="mx-auto max-w-[1200px] px-6 sm:px-10 lg:px-12">
         <SectionEyebrow data-reveal>Alur Ko-Kreasi</SectionEyebrow>
 
         <div className="mt-4 grid gap-6 lg:mt-[20px] lg:grid-cols-12 lg:items-center">

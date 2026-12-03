@@ -39,7 +39,7 @@ export function HeroSection() {
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-brand-blue/70 via-brand-blue/45 to-brand-blue/25 lg:hidden"
       />
 
-      <div className="relative z-10 mx-auto flex min-h-[540px] max-w-[1200px] flex-col justify-center px-5 pb-14 pt-[100px] sm:min-h-[580px] sm:px-8 sm:pb-16 sm:pt-[112px] lg:block lg:min-h-0 lg:pb-14 lg:pt-[14%] xl:px-0">
+      <div className="relative z-10 mx-auto flex min-h-[540px] max-w-[1200px] flex-col justify-center px-6 pb-14 pt-[100px] sm:min-h-[580px] sm:px-10 sm:pb-16 sm:pt-[112px] lg:block lg:min-h-0 lg:px-12 lg:pb-14 lg:pt-[14%]">
         <div className="mx-auto max-w-[540px] text-center lg:mx-0 lg:text-left">
           <h1
             data-reveal

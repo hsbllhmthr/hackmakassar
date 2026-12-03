@@ -69,7 +69,7 @@ export function TracksSection() {
       ref={sectionRef}
       className="border-t border-border/70 bg-surface py-16 lg:py-[96px]"
     >
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 xl:px-0">
+      <div className="mx-auto max-w-[1200px] px-6 sm:px-10 lg:px-12">
         <div className="grid grid-cols-1 gap-10 xl:grid-cols-[236px_minmax(0,1fr)] xl:gap-8">
           {/* Kolom kiri sticky mengikuti gaya panel agenda editorial */}
           <div className="xl:sticky xl:top-28 xl:self-start">

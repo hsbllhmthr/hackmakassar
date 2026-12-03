@@ -81,7 +81,7 @@ export function SiteHeader() {
           : "border-transparent bg-transparent shadow-none",
       )}
     >
-      <div className="mx-auto flex h-[68px] max-w-[1200px] items-center justify-between px-5 sm:px-8 lg:h-[76px] xl:px-0">
+      <div className="mx-auto flex h-[68px] max-w-[1200px] items-center justify-between px-6 sm:px-10 lg:h-[76px] lg:px-12">
         <Link
           to="/"
           aria-label="Makassar Hackathon 2026 — Beranda"
@@ -162,7 +162,7 @@ export function SiteHeader() {
         <nav
           id="mobile-nav"
           aria-label="Navigasi seluler"
-          className="border-t border-border bg-white px-5 pb-5 pt-3 lg:hidden"
+          className="border-t border-border bg-white px-6 pb-5 pt-3 sm:px-10 lg:hidden"
         >
           <ul className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => (

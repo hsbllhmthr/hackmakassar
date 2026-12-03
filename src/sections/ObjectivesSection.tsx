@@ -77,7 +77,7 @@ export function ObjectivesSection() {
       ref={sectionRef}
       className="bg-surface pb-10 pt-12 lg:pb-[48px] lg:pt-[72px]"
     >
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 xl:px-0">
+      <div className="mx-auto max-w-[1200px] px-6 sm:px-10 lg:px-12">
         <SectionEyebrow data-reveal>Three Objectives</SectionEyebrow>
         <h2
           data-reveal

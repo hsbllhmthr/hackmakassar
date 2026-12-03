@@ -6,9 +6,9 @@ import { cn } from "@/lib/cn";
 
 const REGISTRATION_URL: string | null = siteConfig.registrationUrl;
 
-const REGISTRATION_OPEN_MS = Date.parse("2026-12-01T00:00:00+08:00");
+const REGISTRATION_OPEN_MS = Date.parse("2026-12-04T00:00:00+08:00");
 const REGISTRATION_LAST_CALL_MS = Date.parse("2026-12-11T00:00:00+08:00");
-const REGISTRATION_DEADLINE_MS = Date.parse("2026-12-15T23:59:59+08:00");
+const REGISTRATION_DEADLINE_MS = Date.parse("2026-12-15T17:00:00+08:00");
 
 const ROTATING_WORDS = ["BUILD", "SCALE", "INNOVATE"] as const;
 const WORD_ROTATE_INTERVAL_MS = 2600;
@@ -25,7 +25,7 @@ function getCtaState(nowMs: number): CtaState {
       phase: "soon",
       buttonText: "Beri Tahu Saya",
       helperText:
-        "Pendaftaran Makassar Hackathon 2026 dibuka mulai 1 Desember 2026.",
+        "Pendaftaran Makassar Hackathon 2026 dibuka mulai 4 Desember 2026.",
     };
   }
 
@@ -43,7 +43,7 @@ function getCtaState(nowMs: number): CtaState {
       phase: "last-call",
       buttonText: "Daftar Sebelum Ditutup",
       helperText:
-        "LAST CALL TO APPLY! Pendaftaran ditutup 15 Desember 2026 pukul 23.59 WITA. Hanya 10 tim melaju ke babak offline.",
+        "LAST CALL TO APPLY! Pendaftaran ditutup 15 Desember 2026 pukul 17.00 WITA. Hanya 10 tim melaju ke babak offline.",
     };
   }
 
@@ -184,7 +184,7 @@ export function CtaSection() {
         className="pointer-events-none absolute left-1/2 top-[43%] h-[220px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-card/25 blur-[90px]"
       />
 
-      <div className="relative z-10 mx-auto max-w-[1200px] px-5 sm:px-8 xl:px-0">
+      <div className="relative z-10 mx-auto max-w-[1200px] px-6 sm:px-10 lg:px-12">
         {/* Headline utama dengan kurung kurawal bold {} mengapit kata dinamis */}
         <h2
           ref={headingRef}

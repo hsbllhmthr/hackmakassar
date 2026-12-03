@@ -17,7 +17,7 @@ export const env = {
     url: import.meta.env.VITE_SITE_URL?.trim() || __SITE_URL__,
     description:
       import.meta.env.VITE_SITE_DESCRIPTION ||
-      "Ikuti Makassar Hackathon 2026 (Lontara+ x DevFest): bangun prototipe AI, Cloud & Open Data untuk Makassar. Pendaftaran 1–15 Des, Final 20 Des di MGC.",
+      "Ikuti Makassar Hackathon 2026 (Lontara+ x DevFest): bangun prototipe AI, Cloud & Open Data untuk Makassar. Pendaftaran 4–15 Des, Final 20 Des di MGC.",
   },
 
   analytics: {

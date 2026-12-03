@@ -12,7 +12,7 @@ export function AboutSection() {
       ref={sectionRef}
       className="relative z-10 pb-10 pt-14 text-white sm:pt-16 lg:pb-[56px] lg:pt-[84px]"
     >
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 xl:px-0">
+      <div className="mx-auto max-w-[1200px] px-6 sm:px-10 lg:px-12">
         <SectionEyebrow data-reveal tone="on-blue">
           About Makassar Hackathon 2026
         </SectionEyebrow>

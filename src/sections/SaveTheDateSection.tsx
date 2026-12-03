@@ -2,8 +2,8 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
-// Batas akhir pendaftaran: 15 Desember 2026 23:59:59 WITA (UTC+8)
-const REGISTRATION_DEADLINE_MS = new Date("2026-12-15T23:59:59+08:00").getTime();
+// Batas akhir pendaftaran: 15 Desember 2026 17:00:00 WITA (UTC+8)
+const REGISTRATION_DEADLINE_MS = new Date("2026-12-15T17:00:00+08:00").getTime();
 
 interface CountdownParts {
   days: string;
@@ -34,7 +34,7 @@ const EVENT_INFOS = [
     id: "pendaftaran",
     icon: "/images/icon-calendar.svg",
     label: "Pendaftaran",
-    line1: "01 s.d Tanggal",
+    line1: "04 s.d Tanggal",
     line2: "15 Desember 2026",
   },
   {
@@ -82,7 +82,7 @@ export function SaveTheDateSection() {
       ref={sectionRef}
       className="relative z-10 pb-16 pt-6 text-white lg:pb-[96px] lg:pt-4"
     >
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 xl:px-0">
+      <div className="mx-auto max-w-[1200px] px-6 sm:px-10 lg:px-12">
         <SectionEyebrow data-reveal tone="on-blue">
           Save the date
         </SectionEyebrow>

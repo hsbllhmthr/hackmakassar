@@ -74,6 +74,20 @@ const ORGANIZERS: readonly OrganizerLogo[] = [
       "flex h-[74px] w-[136px] shrink-0 items-center justify-center sm:h-[88px] sm:w-[162px]",
     imgClass: "h-full w-full object-contain",
   },
+  {
+    id: "forum-duta-pemuda",
+    src: "/images/organizer-forum-duta-pemuda.png",
+    alt: "Forum Duta Pemuda",
+    roleLabel: "Youth & Community Partner",
+    badgeBgClass: "bg-[#d9480f]",
+    badgeTextClass: "text-white",
+    pointerFill: "#d9480f",
+    width: 280,
+    height: 139,
+    wrapperClass:
+      "flex h-[82px] w-[166px] shrink-0 items-center justify-center sm:h-[100px] sm:w-[202px]",
+    imgClass: "h-full w-full object-contain",
+  },
 ];
 
 const ORGANIZER_BY_ID = new Map(ORGANIZERS.map((item) => [item.id, item]));
@@ -228,7 +242,7 @@ export function OrganizersSection() {
       ref={sectionRef}
       className="bg-surface pb-10 pt-14 lg:pb-[36px] lg:pt-[64px]"
     >
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 xl:px-0">
+      <div className="mx-auto max-w-[1200px] px-6 sm:px-10 lg:px-12">
         <SectionEyebrow data-reveal>
           Makassar Hackathon 2026 Diselenggarakan oleh
         </SectionEyebrow>

@@ -76,7 +76,7 @@ const SOCIAL_ACCOUNTS = [
 export function SiteFooter() {
   return (
     <footer className="border-t border-white/10 bg-[#020817] text-white">
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 xl:px-0">
+      <div className="mx-auto max-w-[1200px] px-6 sm:px-10 lg:px-12">
         {/* Band 1: 4 kolom direktori minimalis */}
         <div className="grid grid-cols-1 gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12 lg:py-16">
           {/* Kolom 1: Identitas & Unduh Panduan */}

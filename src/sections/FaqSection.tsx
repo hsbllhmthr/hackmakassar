@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { Plus } from "lucide-react";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
@@ -7,7 +7,7 @@ import { useScrollReveal } from "@/hooks/useScrollReveal";
 interface FaqItem {
   id: string;
   question: string;
-  answer: string;
+  answer: ReactNode;
 }
 
 interface FaqGroup {
@@ -61,9 +61,8 @@ const FAQ_GROUPS: readonly FaqGroup[] = [
       {
         id: "faq-6",
         question: "Apakah satu tim boleh mengirim lebih dari satu ide?",
-        // TODO: Perbarui setelah ketentuan jumlah ide per tim dikonfirmasi pada ToR final.
         answer:
-          "Ketentuan mengenai jumlah pengajuan ide per tim akan diinformasikan lebih lanjut pada panduan resmi (ToR) acara.",
+          "Boleh, sepanjang ide gagasannya sejalan dengan tema Makassar Hackathon.",
       },
       {
         id: "faq-7",
@@ -111,23 +110,78 @@ const FAQ_GROUPS: readonly FaqGroup[] = [
       {
         id: "faq-14",
         question: "Apakah ada biaya pendaftaran?",
-        // TODO: Perbarui setelah biaya pendaftaran dikonfirmasi pada ToR final.
-        answer:
-          "Informasi mengenai biaya pendaftaran akan dikonfirmasi secara resmi melalui dokumen panduan (ToR) acara.",
+        answer: "Gratis. Tidak ada biaya pendaftaran.",
       },
       {
         id: "faq-15",
-        question: "Siapa yang memegang hak atas karya peserta?",
-        // TODO: Perbarui setelah ketentuan HKI dikonfirmasi pada ToR final.
-        answer:
-          "Ketentuan hak kekayaan intelektual atas karya peserta akan diatur secara rinci dalam dokumen panduan resmi (ToR) Makassar Hackathon 2026.",
-      },
-      {
-        id: "faq-16",
         question: "Ke mana bertanya jika ada kendala?",
-        // TODO: Isi email, WhatsApp, dan akun Instagram resmi panitia saat tersedia.
-        answer:
-          "Hubungi panitia melalui email, WhatsApp, atau akun Instagram resmi penyelenggara Makassar Hackathon 2026.",
+        answer: (
+          <div className="space-y-3">
+            <p>Hubungi panitia melalui:</p>
+
+            <div>
+              <p className="font-medium text-ink-charcoal">Email:</p>
+              <a
+                href="mailto:diskominfo@makassarkota.go.id"
+                className="text-brand-blue underline-offset-2 hover:underline"
+              >
+                diskominfo@makassarkota.go.id
+              </a>
+            </div>
+
+            <div>
+              <p className="font-medium text-ink-charcoal">WhatsApp:</p>
+              <ul className="space-y-0.5">
+                <li>
+                  <a
+                    href="https://wa.me/6285299339002"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-brand-blue underline-offset-2 hover:underline"
+                  >
+                    Sukmawati (+62 852-9933-9002)
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://wa.me/6281341560466"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-brand-blue underline-offset-2 hover:underline"
+                  >
+                    Fordhyto (+62 813-4156-0466)
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <p className="font-medium text-ink-charcoal">Instagram:</p>
+              <ul className="space-y-0.5">
+                <li>
+                  <a
+                    href="https://www.instagram.com/lontara.plus/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="break-all text-brand-blue underline-offset-2 hover:underline"
+                  >
+                    https://www.instagram.com/lontara.plus/
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.instagram.com/gdgmakassar/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="break-all text-brand-blue underline-offset-2 hover:underline"
+                  >
+                    https://www.instagram.com/gdgmakassar/
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        ),
       },
     ],
   },
@@ -204,9 +258,13 @@ export function FaqSection() {
                         </AccordionPrimitive.Header>
 
                         <AccordionPrimitive.Content className="faq-accordion-content overflow-hidden">
-                          <p className="max-w-[640px] px-5 pb-5 pt-0 text-[14px] leading-[1.65] text-ink-muted sm:px-6 sm:pb-6 sm:text-[14.5px]">
-                            {item.answer}
-                          </p>
+                          <div className="max-w-[640px] px-5 pb-5 pt-0 text-[14px] leading-[1.65] text-ink-muted sm:px-6 sm:pb-6 sm:text-[14.5px]">
+                            {typeof item.answer === "string" ? (
+                              <p>{item.answer}</p>
+                            ) : (
+                              item.answer
+                            )}
+                          </div>
                         </AccordionPrimitive.Content>
                       </AccordionPrimitive.Item>
                     ))}

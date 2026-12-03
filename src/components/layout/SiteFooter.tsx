@@ -24,8 +24,18 @@ function WhatsAppIcon({ className }: { className?: string }) {
 const FOOTER_CONFIG = {
   contact: {
     email: "diskominfo@makassarkota.go.id",
-    whatsappLabel: "0813-4156-0466 (WhatsApp)",
-    whatsappUrl: "https://wa.me/6281341560466",
+    whatsappContacts: [
+      {
+        id: "wa-fordhyto",
+        label: "0813-4156-0466 (Fordhyto)",
+        url: "https://wa.me/6281341560466",
+      },
+      {
+        id: "wa-sukmawati",
+        label: "0852-9933-9002 (Sukmawati)",
+        url: "https://wa.me/6285299339002",
+      },
+    ],
     address:
       "Jl. A. P. Pettarani No.62, Tamamaung, Kec. Panakkukang, Kota Makassar, Sulawesi Selatan 90232",
   },
@@ -128,17 +138,19 @@ export function SiteFooter() {
                   <span>{FOOTER_CONFIG.contact.email}</span>
                 </a>
               </li>
-              <li>
-                <a
-                  href={FOOTER_CONFIG.contact.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 transition-colors hover:text-white"
-                >
-                  <WhatsAppIcon className="h-4 w-4 shrink-0" />
-                  <span>{FOOTER_CONFIG.contact.whatsappLabel}</span>
-                </a>
-              </li>
+              {FOOTER_CONFIG.contact.whatsappContacts.map((wa) => (
+                <li key={wa.id}>
+                  <a
+                    href={wa.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 transition-colors hover:text-white"
+                  >
+                    <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                    <span>{wa.label}</span>
+                  </a>
+                </li>
+              ))}
               <li className="flex items-start gap-2 leading-[1.65]">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{FOOTER_CONFIG.contact.address}</span>

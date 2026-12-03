@@ -30,19 +30,19 @@ interface TimelinePhaseGroup {
 const TIMELINE_GROUPS: readonly TimelinePhaseGroup[] = [
   {
     id: "seleksi-daring",
-    dateRange: "01 - 17 Des",
+    dateRange: "04 - 17 Des",
     title: "Seleksi Daring",
     location: "Online · Seluruh Sulawesi Selatan",
     stages: [
       {
         id: "open-registration",
-        date: "1–15 Desember 2026",
+        date: "4–15 Desember 2026",
         step: "Tahap 01",
         title: "Open Registration",
         label: "Online",
         description:
           "Pendaftaran dibuka. Peserta mengumpulkan proposal ide dan rancangan arsitektur sistem.",
-        startMs: Date.parse("2026-12-01T00:00:00+08:00"),
+        startMs: Date.parse("2026-12-04T00:00:00+08:00"),
         endMs: Date.parse("2026-12-15T23:59:59+08:00"),
       },
       {

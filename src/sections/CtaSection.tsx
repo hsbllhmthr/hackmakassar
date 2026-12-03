@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 
 const REGISTRATION_URL: string | null = siteConfig.registrationUrl;
 
-const REGISTRATION_OPEN_MS = Date.parse("2026-12-01T00:00:00+08:00");
+const REGISTRATION_OPEN_MS = Date.parse("2026-12-04T00:00:00+08:00");
 const REGISTRATION_LAST_CALL_MS = Date.parse("2026-12-11T00:00:00+08:00");
 const REGISTRATION_DEADLINE_MS = Date.parse("2026-12-15T23:59:59+08:00");
 
@@ -25,7 +25,7 @@ function getCtaState(nowMs: number): CtaState {
       phase: "soon",
       buttonText: "Beri Tahu Saya",
       helperText:
-        "Pendaftaran Makassar Hackathon 2026 dibuka mulai 1 Desember 2026.",
+        "Pendaftaran Makassar Hackathon 2026 dibuka mulai 4 Desember 2026.",
     };
   }
 

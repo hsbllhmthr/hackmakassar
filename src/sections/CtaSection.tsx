@@ -1,19 +1,16 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { siteConfig } from "@/config/site";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 
-/**
- * TODO: Isi dengan tautan formulir pendaftaran resmi Makassar Hackathon 2026
- * saat URL pendaftaran sudah final.
- */
-const REGISTRATION_URL: string | null = null;
+const REGISTRATION_URL: string | null = siteConfig.registrationUrl;
 
 const REGISTRATION_OPEN_MS = Date.parse("2026-12-01T00:00:00+08:00");
 const REGISTRATION_LAST_CALL_MS = Date.parse("2026-12-11T00:00:00+08:00");
 const REGISTRATION_DEADLINE_MS = Date.parse("2026-12-14T23:59:59+08:00");
 
-const ROTATING_WORDS = ["BUILD", "SCALE", "SELL"] as const;
+const ROTATING_WORDS = ["BUILD", "SCALE", "INNOVATE"] as const;
 const WORD_ROTATE_INTERVAL_MS = 2600;
 
 interface CtaState {
@@ -192,7 +189,7 @@ export function CtaSection() {
         <h2
           ref={headingRef}
           data-reveal
-          aria-label="Ready to build, scale, and sell for Makassar?"
+          aria-label="Ready to build, scale, and innovate for Makassar?"
           className="flex flex-wrap items-center justify-center gap-x-3 gap-y-3 text-center text-[32px] leading-[1.15] tracking-[-0.02em] text-white sm:gap-x-4 sm:text-[46px] lg:gap-x-5 lg:text-[56px]"
         >
           <span aria-hidden="true" className="font-light text-white/90">

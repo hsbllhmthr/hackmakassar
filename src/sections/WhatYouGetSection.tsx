@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { ArrowRight, Award, Download, Ticket } from "lucide-react";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
+import { siteConfig } from "@/config/site";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { trackEvent } from "@/lib/analytics";
 
@@ -90,7 +91,9 @@ export function WhatYouGetSection() {
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <a
-                href="#daftar"
+                href={siteConfig.registrationUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => trackEvent("click_what_you_get_register")}
                 className="inline-flex h-[46px] w-full items-center justify-center gap-2 rounded-full bg-brand-blue px-6 text-[14px] font-semibold text-white transition-colors hover:bg-brand-card active:scale-[0.98] sm:w-auto"
               >

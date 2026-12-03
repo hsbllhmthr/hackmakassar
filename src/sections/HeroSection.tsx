@@ -1,10 +1,15 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { PriorityImage } from "@/components/ui/PriorityImage";
+import { siteConfig } from "@/config/site";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { trackEvent } from "@/lib/analytics";
 
+// TODO: Isi dengan URL dokumen panduan setelah ToR final tersedia.
+const GUIDEBOOK_URL: string | null = null;
+
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const [showGuideNotice, setShowGuideNotice] = useState(false);
   useScrollReveal(sectionRef, { y: 18, duration: 0.6, stagger: 0.08 });
 
   return (
@@ -49,12 +54,39 @@ export function HeroSection() {
             Hackathon 2026
           </h1>
 
-          <p
+          <div
             data-reveal
-            className="mt-4 text-[22px] font-normal leading-snug text-white sm:text-[28px] lg:text-[30px]"
+            className="mt-4 flex flex-col items-center gap-2 text-white sm:mt-5 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-center sm:gap-3 lg:justify-start"
           >
-            Powered by Lontara x Devfest
-          </p>
+            <span className="text-[15px] font-normal leading-none text-white/90 sm:text-[17px] lg:text-[18px]">
+              Powered by
+            </span>
+
+            <span className="inline-flex items-baseline gap-2.5 sm:gap-3">
+              <img
+                src="/images/logo-lontara.webp"
+                alt="Lontara+"
+                width={384}
+                height={106}
+                decoding="async"
+                className="h-[25px] w-auto shrink-0 object-contain sm:h-[28px] lg:h-[30px]"
+              />
+              <span
+                aria-hidden="true"
+                className="-translate-y-[1px] select-none text-[16px] font-light leading-none text-white/85 sm:text-[18px] lg:text-[20px]"
+              >
+                ×
+              </span>
+              <img
+                src="/images/logo-devfest.webp"
+                alt="DevFest Makassar 2026"
+                width={512}
+                height={60}
+                decoding="async"
+                className="h-[17px] w-auto shrink-0 object-contain sm:h-[19px] lg:h-[20px]"
+              />
+            </span>
+          </div>
 
           <p
             data-reveal
@@ -69,7 +101,9 @@ export function HeroSection() {
             className="mt-7 flex flex-col items-center justify-center gap-3.5 sm:mt-8 sm:flex-row sm:items-center sm:justify-center sm:gap-4 lg:justify-start"
           >
             <a
-              href="#daftar"
+              href={siteConfig.registrationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => trackEvent("click_hero_register")}
               className="inline-flex h-[52px] w-full max-w-[300px] items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-brand-cta px-6 text-[16px] font-normal text-white transition-all hover:brightness-105 active:scale-[0.98] sm:w-[220px] sm:max-w-none sm:text-[18px]"
             >
@@ -84,14 +118,39 @@ export function HeroSection() {
               />
             </a>
 
-            <a
-              href="#about"
-              onClick={() => trackEvent("click_hero_learn_more")}
-              className="inline-flex h-[52px] w-full max-w-[300px] items-center justify-center whitespace-nowrap rounded-full border border-black bg-brand-amber px-7 text-[16px] font-semibold text-ink-button transition-all hover:brightness-95 active:scale-[0.98] sm:w-auto sm:min-w-[184px] sm:max-w-none sm:text-[18px] lg:border-[1.5px] lg:border-white lg:bg-transparent lg:px-6 lg:font-normal lg:text-white lg:hover:bg-white/15 lg:hover:brightness-100"
-            >
-              Pelajari Acara
-            </a>
+            {GUIDEBOOK_URL ? (
+              <a
+                href={GUIDEBOOK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent("click_hero_download_guidebook")}
+                className="inline-flex h-[52px] w-full max-w-[300px] items-center justify-center whitespace-nowrap rounded-full border border-black bg-brand-amber px-7 text-[16px] font-semibold text-ink-button transition-all hover:brightness-95 active:scale-[0.98] sm:w-auto sm:min-w-[184px] sm:max-w-none sm:text-[18px] lg:border-[1.5px] lg:border-white lg:bg-transparent lg:px-6 lg:font-normal lg:text-white lg:hover:bg-white/15 lg:hover:brightness-100"
+              >
+                Unduh Panduan
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  trackEvent("click_hero_download_guidebook_pending");
+                  setShowGuideNotice(true);
+                }}
+                className="inline-flex h-[52px] w-full max-w-[300px] cursor-pointer items-center justify-center whitespace-nowrap rounded-full border border-black bg-brand-amber px-7 text-[16px] font-semibold text-ink-button transition-all hover:brightness-95 active:scale-[0.98] sm:w-auto sm:min-w-[184px] sm:max-w-none sm:text-[18px] lg:border-[1.5px] lg:border-white lg:bg-transparent lg:px-6 lg:font-normal lg:text-white lg:hover:bg-white/15 lg:hover:brightness-100"
+              >
+                Unduh Panduan
+              </button>
+            )}
           </div>
+
+          {showGuideNotice && !GUIDEBOOK_URL && (
+            <p
+              role="status"
+              className="mt-3 text-[13px] leading-snug text-white/85"
+            >
+              Tautan panduan acara akan tersedia segera setelah ToR final
+              dirilis.
+            </p>
+          )}
         </div>
       </div>
     </section>

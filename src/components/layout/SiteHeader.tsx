@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
+import { siteConfig } from "@/config/site";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 
 const NAV_ITEMS = [
@@ -83,54 +85,23 @@ export function SiteHeader() {
         <Link
           to="/"
           aria-label="Makassar Hackathon 2026 — Beranda"
-          className="flex items-center gap-3.5 sm:gap-5"
+          className="inline-flex items-center gap-2.5 sm:gap-3"
         >
-          <span className="relative block h-[14px] sm:h-[16px]">
-            <img
-              src="/images/logo-devfest.webp"
-              alt="DevFest Makassar 2026"
-              width={164}
-              height={19}
-              className={cn(
-                "h-full w-auto object-contain transition-opacity duration-200",
-                isLightHeader ? "opacity-0" : "opacity-100",
-              )}
-            />
-            <img
-              src="/images/logo-devfest-color.webp"
-              alt=""
-              aria-hidden="true"
-              width={164}
-              height={19}
-              className={cn(
-                "pointer-events-none absolute inset-0 h-full w-auto object-contain transition-opacity duration-200",
-                isLightHeader ? "opacity-100" : "opacity-0",
-              )}
-            />
-          </span>
-
-          <span className="relative block h-[24px] -translate-y-0.5 sm:h-[28px]">
-            <img
-              src="/images/logo-lontara.webp"
-              alt="Lontara"
-              width={125}
-              height={35}
-              className={cn(
-                "h-full w-auto object-contain transition-opacity duration-200",
-                isLightHeader ? "opacity-0" : "opacity-100",
-              )}
-            />
-            <img
-              src="/images/logo-lontara-color.webp"
-              alt=""
-              aria-hidden="true"
-              width={125}
-              height={35}
-              className={cn(
-                "pointer-events-none absolute inset-0 h-full w-auto object-contain transition-opacity duration-200",
-                isLightHeader ? "opacity-100" : "opacity-0",
-              )}
-            />
+          <img
+            src="/images/organizer-pemkot.webp"
+            alt="Pemerintah Kota Makassar"
+            width={320}
+            height={401}
+            decoding="async"
+            className="h-[40px] w-auto shrink-0 object-contain sm:h-[44px] lg:h-[46px]"
+          />
+          <span
+            className={cn(
+              "whitespace-nowrap text-[15px] font-semibold tracking-[-0.015em] transition-colors duration-200 sm:text-[16px]",
+              isLightHeader ? "text-ink-charcoal" : "text-white",
+            )}
+          >
+            Kota Makassar
           </span>
         </Link>
 
@@ -154,7 +125,10 @@ export function SiteHeader() {
           ))}
 
           <a
-            href="#daftar"
+            href={siteConfig.registrationUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackEvent("click_header_register")}
             className="inline-flex h-[32px] w-[84px] items-center justify-center rounded-full border border-black bg-brand-amber text-[13px] font-semibold text-ink-button transition-transform hover:brightness-95 active:scale-[0.98]"
           >
             Daftar
@@ -206,8 +180,13 @@ export function SiteHeader() {
 
           <div className="mt-3 px-3">
             <a
-              href="#daftar"
-              onClick={() => setMobileMenuOpen(false)}
+              href={siteConfig.registrationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => {
+                trackEvent("click_header_register_mobile");
+                setMobileMenuOpen(false);
+              }}
               className="inline-flex h-11 w-full items-center justify-center rounded-full border border-black bg-brand-amber text-sm font-semibold text-ink-button transition-transform hover:brightness-95"
             >
               Daftar

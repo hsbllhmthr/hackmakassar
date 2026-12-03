@@ -9,6 +9,8 @@ export const siteConfig = {
   ogImage: "/og-image.png",
   ogImageAlt:
     "Makassar Hackathon 2026 — Powered by Lontara+ x DevFest, 1–20 Desember 2026 di Makassar Government Center",
+  registrationUrl:
+    "https://forms.makassarkota.go.id/forms/makassar-hackathon-2026",
 } as const;
 
 export type SiteConfig = typeof siteConfig;

@@ -1,15 +1,11 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { PriorityImage } from "@/components/ui/PriorityImage";
 import { siteConfig } from "@/config/site";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { trackEvent } from "@/lib/analytics";
 
-// TODO: Isi dengan URL dokumen panduan setelah ToR final tersedia.
-const GUIDEBOOK_URL: string | null = null;
-
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [showGuideNotice, setShowGuideNotice] = useState(false);
   useScrollReveal(sectionRef, { y: 18, duration: 0.6, stagger: 0.08 });
 
   return (
@@ -118,39 +114,16 @@ export function HeroSection() {
               />
             </a>
 
-            {GUIDEBOOK_URL ? (
-              <a
-                href={GUIDEBOOK_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackEvent("click_hero_download_guidebook")}
-                className="inline-flex h-[52px] w-full max-w-[300px] items-center justify-center whitespace-nowrap rounded-full border border-black bg-brand-amber px-7 text-[16px] font-semibold text-ink-button transition-all hover:brightness-95 active:scale-[0.98] sm:w-auto sm:min-w-[184px] sm:max-w-none sm:text-[18px] lg:border-[1.5px] lg:border-white lg:bg-transparent lg:px-6 lg:font-normal lg:text-white lg:hover:bg-white/15 lg:hover:brightness-100"
-              >
-                Unduh Panduan
-              </a>
-            ) : (
-              <button
-                type="button"
-                onClick={() => {
-                  trackEvent("click_hero_download_guidebook_pending");
-                  setShowGuideNotice(true);
-                }}
-                className="inline-flex h-[52px] w-full max-w-[300px] cursor-pointer items-center justify-center whitespace-nowrap rounded-full border border-black bg-brand-amber px-7 text-[16px] font-semibold text-ink-button transition-all hover:brightness-95 active:scale-[0.98] sm:w-auto sm:min-w-[184px] sm:max-w-none sm:text-[18px] lg:border-[1.5px] lg:border-white lg:bg-transparent lg:px-6 lg:font-normal lg:text-white lg:hover:bg-white/15 lg:hover:brightness-100"
-              >
-                Unduh Panduan
-              </button>
-            )}
-          </div>
-
-          {showGuideNotice && !GUIDEBOOK_URL && (
-            <p
-              role="status"
-              className="mt-3 text-[13px] leading-snug text-white/85"
+            <a
+              href={siteConfig.guidebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent("click_hero_download_guidebook")}
+              className="inline-flex h-[52px] w-full max-w-[300px] items-center justify-center whitespace-nowrap rounded-full border border-black bg-brand-amber px-7 text-[16px] font-semibold text-ink-button transition-all hover:brightness-95 active:scale-[0.98] sm:w-auto sm:min-w-[184px] sm:max-w-none sm:text-[18px] lg:border-[1.5px] lg:border-white lg:bg-transparent lg:px-6 lg:font-normal lg:text-white lg:hover:bg-white/15 lg:hover:brightness-100"
             >
-              Tautan panduan acara akan tersedia segera setelah ToR final
-              dirilis.
-            </p>
-          )}
+              Unduh Panduan
+            </a>
+          </div>
         </div>
       </div>
     </section>

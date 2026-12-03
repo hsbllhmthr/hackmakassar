@@ -1,11 +1,11 @@
-import { useState } from "react";
 import { ArrowDown } from "lucide-react";
+import { siteConfig } from "@/config/site";
+import { trackEvent } from "@/lib/analytics";
 
 /**
  * TODO: Isi tautan resmi dan kontak panitia berikut saat data final tersedia.
  */
 const FOOTER_CONFIG = {
-  guidebookUrl: null as string | null,
   contact: {
     email: null as string | null,
     whatsappLabel: null as string | null,
@@ -47,8 +47,6 @@ const SOCIAL_ACCOUNTS = [
 ] as const;
 
 export function SiteFooter() {
-  const [showGuideNotice, setShowGuideNotice] = useState(false);
-
   return (
     <footer className="border-t border-white/10 bg-[#020817] text-white">
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8 xl:px-0">
@@ -64,39 +62,18 @@ export function SiteFooter() {
             </p>
 
             <div className="mt-5">
-              {FOOTER_CONFIG.guidebookUrl ? (
-                <a
-                  href={FOOTER_CONFIG.guidebookUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 text-[13px] text-white/75 transition-colors hover:text-white"
-                >
-                  <span>Unduh Panduan</span>
-                  <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-brand-card text-white transition-transform duration-200 group-hover:translate-y-0.5">
-                    <ArrowDown className="h-2.5 w-2.5" aria-hidden="true" />
-                  </span>
-                </a>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setShowGuideNotice(true)}
-                  className="group inline-flex cursor-pointer items-center gap-2 text-[13px] text-white/75 transition-colors hover:text-white"
-                >
-                  <span>Unduh Panduan</span>
-                  <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-brand-card text-white transition-transform duration-200 group-hover:translate-y-0.5">
-                    <ArrowDown className="h-2.5 w-2.5" aria-hidden="true" />
-                  </span>
-                </button>
-              )}
-
-              {showGuideNotice && !FOOTER_CONFIG.guidebookUrl && (
-                <p
-                  role="status"
-                  className="mt-2.5 max-w-[240px] text-[12px] leading-snug text-white/45"
-                >
-                  Tautan panduan akan tersedia setelah ToR final dirilis.
-                </p>
-              )}
+              <a
+                href={siteConfig.guidebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent("click_footer_download_guidebook")}
+                className="group inline-flex items-center gap-2 text-[13px] text-white/75 transition-colors hover:text-white"
+              >
+                <span>Unduh Panduan</span>
+                <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-brand-card text-white transition-transform duration-200 group-hover:translate-y-0.5">
+                  <ArrowDown className="h-2.5 w-2.5" aria-hidden="true" />
+                </span>
+              </a>
             </div>
           </div>
 

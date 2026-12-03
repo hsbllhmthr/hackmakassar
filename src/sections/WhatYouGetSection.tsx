@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { ArrowRight, Award, Download, Ticket } from "lucide-react";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { siteConfig } from "@/config/site";
@@ -6,9 +6,6 @@ import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { trackEvent } from "@/lib/analytics";
 
 const INFO_COIN_IMAGE_SRC = "/images/info-coin.gif";
-
-// TODO: Isi dengan URL dokumen panduan setelah ToR final tersedia.
-const GUIDEBOOK_URL: string | null = null;
 
 const BENEFITS = [
   {
@@ -25,14 +22,8 @@ const BENEFITS = [
 
 export function WhatYouGetSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [showGuideNotice, setShowGuideNotice] = useState(false);
 
   useScrollReveal(sectionRef);
-
-  const handleGuidePlaceholderClick = () => {
-    trackEvent("click_download_guidebook_pending");
-    setShowGuideNotice(true);
-  };
 
   return (
     <section
@@ -101,38 +92,17 @@ export function WhatYouGetSection() {
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </a>
 
-              {GUIDEBOOK_URL ? (
-                <a
-                  href={GUIDEBOOK_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackEvent("click_download_guidebook")}
-                  className="inline-flex h-[46px] w-full items-center justify-center gap-2 rounded-full border border-border bg-white px-5 text-[14px] font-semibold text-ink-charcoal transition-colors hover:border-ink-charcoal/30 hover:bg-surface-muted sm:w-auto"
-                >
-                  <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Unduh Panduan</span>
-                </a>
-              ) : (
-                <button
-                  type="button"
-                  onClick={handleGuidePlaceholderClick}
-                  className="inline-flex h-[46px] w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-border bg-white px-5 text-[14px] font-semibold text-ink-charcoal transition-colors hover:border-ink-charcoal/30 hover:bg-surface-muted sm:w-auto"
-                >
-                  <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Unduh Panduan</span>
-                </button>
-              )}
-            </div>
-
-            {showGuideNotice && !GUIDEBOOK_URL && (
-              <p
-                role="status"
-                className="mt-3 text-[13px] leading-snug text-ink-muted"
+              <a
+                href={siteConfig.guidebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent("click_download_guidebook")}
+                className="inline-flex h-[46px] w-full items-center justify-center gap-2 rounded-full border border-border bg-white px-5 text-[14px] font-semibold text-ink-charcoal transition-colors hover:border-ink-charcoal/30 hover:bg-surface-muted sm:w-auto"
               >
-                Tautan panduan acara akan tersedia segera setelah ToR final
-                dirilis.
-              </p>
-            )}
+                <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Unduh Panduan</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>

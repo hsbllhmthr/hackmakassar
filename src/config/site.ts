@@ -11,6 +11,8 @@ export const siteConfig = {
     "Makassar Hackathon 2026 — Powered by Lontara+ x DevFest, 1–20 Desember 2026 di Makassar Government Center",
   registrationUrl:
     "https://forms.makassarkota.go.id/forms/makassar-hackathon-2026",
+  guidebookUrl:
+    "https://drive.google.com/drive/folders/1uV-8Tnxo1XAdMvsyEua079AabSdOVTmw",
 } as const;
 
 export type SiteConfig = typeof siteConfig;

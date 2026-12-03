@@ -8,7 +8,7 @@ const REGISTRATION_URL: string | null = siteConfig.registrationUrl;
 
 const REGISTRATION_OPEN_MS = Date.parse("2026-12-01T00:00:00+08:00");
 const REGISTRATION_LAST_CALL_MS = Date.parse("2026-12-11T00:00:00+08:00");
-const REGISTRATION_DEADLINE_MS = Date.parse("2026-12-14T23:59:59+08:00");
+const REGISTRATION_DEADLINE_MS = Date.parse("2026-12-15T23:59:59+08:00");
 
 const ROTATING_WORDS = ["BUILD", "SCALE", "INNOVATE"] as const;
 const WORD_ROTATE_INTERVAL_MS = 2600;
@@ -43,7 +43,7 @@ function getCtaState(nowMs: number): CtaState {
       phase: "last-call",
       buttonText: "Daftar Sebelum Ditutup",
       helperText:
-        "LAST CALL TO APPLY! Pendaftaran ditutup 14 Desember 2026 pukul 23.59 WITA. Hanya 10 tim melaju ke babak offline.",
+        "LAST CALL TO APPLY! Pendaftaran ditutup 15 Desember 2026 pukul 23.59 WITA. Hanya 10 tim melaju ke babak offline.",
     };
   }
 

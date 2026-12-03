@@ -34,7 +34,7 @@ const EVENT_INFOS = [
     id: "pendaftaran",
     icon: "/images/icon-calendar.svg",
     label: "Pendaftaran",
-    line1: "01 s.d Tanggal",
+    line1: "04 s.d Tanggal",
     line2: "15 Desember 2026",
   },
   {

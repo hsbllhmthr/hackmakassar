@@ -11,7 +11,7 @@ import { CoCreationSection } from "@/sections/CoCreationSection";
 import { ParticipantRequirementsSection } from "@/sections/ParticipantRequirementsSection";
 import { TracksSection } from "@/sections/TracksSection";
 import { TimelineSection } from "@/sections/TimelineSection";
-import { FaqSection } from "@/sections/FaqSection";
+// import { FaqSection } from "@/sections/FaqSection";
 import { CtaSection } from "@/sections/CtaSection";
 
 export function HomePage() {
@@ -35,7 +35,7 @@ export function HomePage() {
       <ParticipantRequirementsSection />
       <TracksSection />
       <TimelineSection />
-      <FaqSection />
+      {/* <FaqSection /> */}
       <CtaSection />
     </>
   );

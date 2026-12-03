@@ -47,7 +47,7 @@ const FOOTER_LINKS = [
   { label: "Tema", href: "#tema" },
   { label: "Timeline", href: "#timeline" },
   { label: "Daftar", href: "#daftar" },
-  { label: "FAQ", href: "#faq" },
+  // { label: "FAQ", href: "#faq" },
 ] as const;
 
 const SOCIAL_ACCOUNTS = [

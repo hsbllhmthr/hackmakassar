@@ -10,7 +10,7 @@ const NAV_ITEMS = [
   { label: "Ketentuan Peserta", href: "#ketentuan-peserta" },
   { label: "Tema", href: "#tema" },
   { label: "Timeline", href: "#timeline" },
-  { label: "FAQ", href: "#faq" },
+  // { label: "FAQ", href: "#faq" },
 ] as const;
 
 const SHOW_AT_TOP_Y = 80;
@@ -97,11 +97,11 @@ export function SiteHeader() {
           />
           <span
             className={cn(
-              "whitespace-nowrap text-[15px] font-semibold tracking-[-0.015em] transition-colors duration-200 sm:text-[16px]",
+              "whitespace-nowrap text-[14px] font-semibold tracking-[-0.015em] transition-colors duration-200 sm:text-[16px]",
               isLightHeader ? "text-ink-charcoal" : "text-white",
             )}
           >
-            Kota Makassar
+            Pemerintah Kota Makassar
           </span>
         </Link>
 

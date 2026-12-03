@@ -90,6 +90,65 @@ jobs:
           git commit -m "Update ${IMAGE_NAME} image to ${IMAGE_TAG}" || exit 0
           git push "https://x-access-token:${ARGOCD_REPO_TOKEN}@github.com/${ARGOCD_REPO}.git" HEAD:main
 
+      - name: Notify Telegram - Success
+        if: success()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_THREAD_ID: ${{ secrets.TELEGRAM_THREAD_ID }}
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
+            echo "Telegram credentials not configured, skipping notification."
+            exit 0
+          fi
+
+          COMMIT_URL="${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}"
+          CURRENT_TIME=$(date '+%Y-%m-%d %H:%M:%S %Z')
+          COMMIT_MSG_HTML=$(printf '%s' "$COMMIT_MSG" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g')
+
+          if [ "$ENV_TYPE" = "prod" ]; then
+            HEADER="Deploy Produksi Berhasil"
+          else
+            HEADER="Deploy Development Berhasil"
+          fi
+
+          TEXT=$(printf 'Deploy Makassar Hackathon 2026 (prod/dev)\\n\\nDev: %s\\nImage: %s\\nCommit: %s\\nBranch: %s\\n\\n%s\\n%s\\n\\n%s' \
+            "$COMMIT_AUTHOR" "$FULL_IMAGE" "$COMMIT_URL" "${{ github.ref_name }}" "$COMMIT_MSG_HTML" "$HEADER" "$CURRENT_TIME")
+
+          PAYLOAD=$(jq -n \
+            --arg chat_id "$TELEGRAM_CHAT_ID" \
+            --arg text "$TEXT" \
+            '{chat_id: $chat_id, text: $text, parse_mode: "HTML"}')
+
+          echo "$PAYLOAD" | curl -sf -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            -H "Content-Type: application/json" \
+            --data-binary @- || echo "Telegram notification failed (release itself succeeded)"
+
+      - name: Notify Telegram - Failure
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_THREAD_ID: ${{ secrets.TELEGRAM_THREAD_ID }}
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
+            echo "Telegram credentials not configured, skipping notification."
+            exit 0
+          fi
+
+          BUILD_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          TEXT=$(printf 'GAGAL - Deploy Makassar Hackathon 2026\\n\\nRepo: %s #%s\\nBranch: %s\\nLihat build: %s' \
+            "${{ github.repository }}" "${{ github.run_number }}" "${{ github.ref_name }}" "$BUILD_URL")
+
+          PAYLOAD=$(jq -n \
+            --arg chat_id "$TELEGRAM_CHAT_ID" \
+            --arg text "$TEXT" \
+            '{chat_id: $chat_id, text: $text, parse_mode: "HTML"}')
+
+          echo "$PAYLOAD" | curl -sf -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            -H "Content-Type: application/json" \
+            --data-binary @- || echo "Telegram failure notification failed"
+
       - name: Cleanup Docker
         if: always()
         run: |

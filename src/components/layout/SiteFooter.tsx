@@ -1,16 +1,33 @@
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, Instagram, Mail, MapPin } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { trackEvent } from "@/lib/analytics";
 
-/**
- * TODO: Isi tautan resmi dan kontak panitia berikut saat data final tersedia.
- */
+function WhatsAppIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" />
+      <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" />
+    </svg>
+  );
+}
+
 const FOOTER_CONFIG = {
   contact: {
-    email: null as string | null,
-    whatsappLabel: null as string | null,
-    whatsappUrl: null as string | null,
-    address: "Dinas Kominfo Kota Makassar",
+    email: "diskominfo@makassarkota.go.id",
+    whatsappLabel: "0813-4156-0466 (WhatsApp)",
+    whatsappUrl: "https://wa.me/6281341560466",
+    address:
+      "Jl. A. P. Pettarani No.62, Tamamaung, Kec. Panakkukang, Kota Makassar, Sulawesi Selatan 90232",
   },
 } as const;
 
@@ -103,33 +120,29 @@ export function SiteFooter() {
             </h3>
             <ul className="mt-4 space-y-3 text-[13px] text-white/55">
               <li>
-                {FOOTER_CONFIG.contact.email ? (
-                  <a
-                    href={`mailto:${FOOTER_CONFIG.contact.email}`}
-                    className="transition-colors hover:text-white"
-                  >
-                    {FOOTER_CONFIG.contact.email}
-                  </a>
-                ) : (
-                  <span>Email panitia (segera tersedia)</span>
-                )}
+                <a
+                  href={`mailto:${FOOTER_CONFIG.contact.email}`}
+                  className="inline-flex items-center gap-2 transition-colors hover:text-white"
+                >
+                  <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{FOOTER_CONFIG.contact.email}</span>
+                </a>
               </li>
               <li>
-                {FOOTER_CONFIG.contact.whatsappUrl &&
-                FOOTER_CONFIG.contact.whatsappLabel ? (
-                  <a
-                    href={FOOTER_CONFIG.contact.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="transition-colors hover:text-white"
-                  >
-                    {FOOTER_CONFIG.contact.whatsappLabel}
-                  </a>
-                ) : (
-                  <span>WhatsApp panitia (segera tersedia)</span>
-                )}
+                <a
+                  href={FOOTER_CONFIG.contact.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 transition-colors hover:text-white"
+                >
+                  <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                  <span>{FOOTER_CONFIG.contact.whatsappLabel}</span>
+                </a>
               </li>
-              <li>{FOOTER_CONFIG.contact.address}</li>
+              <li className="flex items-start gap-2 leading-[1.65]">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{FOOTER_CONFIG.contact.address}</span>
+              </li>
             </ul>
           </div>
 
@@ -145,9 +158,10 @@ export function SiteFooter() {
                     href={account.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="transition-colors hover:text-white"
+                    className="inline-flex items-center gap-2 transition-colors hover:text-white"
                   >
-                    {account.label}
+                    <Instagram className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{account.label}</span>
                   </a>
                 </li>
               ))}

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { FloatingQrCode } from "./FloatingQrCode";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 
@@ -20,6 +21,7 @@ export function MainLayout({ children }: MainLayoutProps) {
         {children}
       </main>
       <SiteFooter />
+      <FloatingQrCode />
     </div>
   );
 }
